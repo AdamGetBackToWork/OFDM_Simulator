@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2026.10.12)  12 OCT 2026 17:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2026.10.12)  21 NOV 2026 11:06
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/adam/Studia/MGR/SEM2/TSSR/PRO/TSSR/doc/Sprawozdanie_1/main.tex
-(/Users/adam/Studia/MGR/SEM2/TSSR/PRO/TSSR/doc/Sprawozdanie_1/main.tex
+**/Users/adam/Studia/MGR/SEM2/TSSR/PRO/doc/Sprawozdanie_1/main.tex
+(/Users/adam/Studia/MGR/SEM2/TSSR/PRO/doc/Sprawozdanie_1/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (/Users/adam/Library/Application Support/MiKTeX/texmfs/install/tex/latex/mwcls/mwart.cls
@@ -747,12 +747,12 @@ LaTeX Font Info:    External font `plex10' loaded for size
 <imgs/image.png, id=44, 229.60782pt x 85.06781pt>
 File: imgs/image.png Graphic file (type png)
 <use imgs/image.png>
-Package pdftex.def Info: imgs/image.png  used on input line 12.
+Package pdftex.def Info: imgs/image.png  used on input line 14.
 (pdftex.def)             Requested size: 312.9803pt x 115.96326pt.
 LaTeX Font Info:    External font `plex10' loaded for size
-(Font)              <10> on input line 28.
+(Font)              <10> on input line 30.
 LaTeX Font Info:    External font `plex10' loaded for size
-(Font)              <7> on input line 28.
+(Font)              <7> on input line 30.
 )
 
 [3
@@ -778,14 +778,14 @@ Package logreq Info: Writing requests to 'main.run.xml'.
  ) 
 Here is how much of TeX's memory you used:
  19866 strings out of 467395
- 347398 string characters out of 5397478
+ 347333 string characters out of 5397478
  1203531 words of memory out of 5000000
  48958 multiletter control sequences out of 15000+600000
  639111 words of font info for 66 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,10n,83p,1258b,1224s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,10n,83p,1253b,1224s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/enc/dvips/pl/plit.enc}{/Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/enc/dvips/pl/plrm.enc}</Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plbx10.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plbx12.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plbx9.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr10.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr12.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr17.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr9.pfb></Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plti10.pfb>
-Output written on main.pdf (3 pages, 86552 bytes).
+Output written on main.pdf (3 pages, 86566 bytes).
 PDF statistics:
  98 PDF objects out of 1000 (max. 8388607)
  13 named destinations out of 1000 (max. 500000)

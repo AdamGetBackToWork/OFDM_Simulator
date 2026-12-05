@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1791820079.92854 -1
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1795255576.44901 -1
   "bib/literature.bib" 1772396842 180 1c0808cde690736c9190e877a0ce959c ""
-  "main.bcf" 1791820079.73324 107871 5cf2b91655c2962794a429f3e5a43f99 "pdflatex"
+  "main.bcf" 1795255576.26094 107871 5cf2b91655c2962794a429f3e5a43f99 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1791820078.59069 "/Users/adam/Studia/MGR/SEM2/TSSR/PRO/TSSR/doc/Sprawozdanie_1/main.tex" "main.pdf" "main" 1791820079.92918 0
+["pdflatex"] 1795255575.00436 "/Users/adam/Studia/MGR/SEM2/TSSR/PRO/doc/Sprawozdanie_1/main.tex" "main.pdf" "main" 1795255576.44962 0
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/data/fonts/map/pdftex/pdftex.map" 1791819917.8105 86553 91af261fa287312f2fb1f66a097366be ""
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/data/miktex/data/le/pdftex/pdflatex.fmt" 1791819109.87715 13410758 a839b435e90521aec2fc67aa84b0c352 ""
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/enc/dvips/pl/plit.enc" 958947240 1946 62ba825cda1ff16dbaa60d53ac60525a ""
@@ -129,16 +129,16 @@
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/install/tex/latex/tools/tabularx.sty" 1791817803.06312 7243 98a9e0737a56460d15d6b41be1ecc3b8 ""
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/install/tex/latex/url/url.sty" 1791817835.6038 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/Users/adam/Library/Application Support/MiKTeX/texmfs/install/tex/latex/xcolor/xcolor.sty" 1791817836.003 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "/Users/adam/Studia/MGR/SEM2/TSSR/PRO/TSSR/doc/Sprawozdanie_1/main.tex" 1791819907.36081 1784 f6dbd4e21866ea03e426ef3254b5db7a ""
-  "config/info.tex" 1791820077.93134 614 fc9c93c5c6d58c0851bf1a8c85d79bdc ""
-  "contents/sections.tex" 1772396848 1230 b3e305767774a65388b8ac1a53102e8f ""
+  "/Users/adam/Studia/MGR/SEM2/TSSR/PRO/doc/Sprawozdanie_1/main.tex" 1791819907.36081 1784 f6dbd4e21866ea03e426ef3254b5db7a ""
+  "config/info.tex" 1791820082.52973 614 fc9c93c5c6d58c0851bf1a8c85d79bdc ""
+  "contents/sections.tex" 1795255573.51096 1248 c6b71d27a12e2b3007e078db0a6000ce ""
   "imgs/image.png" 1772396460 3396 9364fea66df68424f2aeec8a331e287b ""
-  "main.aux" 1791820079.73095 1378 fd410876602fd41785041f2284ea283d "pdflatex"
+  "main.aux" 1795255576.25859 1378 fd410876602fd41785041f2284ea283d "pdflatex"
   "main.bbl" 1791819257.04873 1685 02fc7f51ceedf83dfc74a599d0f80f5a "biber main"
-  "main.out" 1791820079.73184 451 04a581ddd8353e1749de55b31b25af2b "pdflatex"
-  "main.run.xml" 1791820079.73444 2405 de3db31c99e1efe0ad005c1e726eac9d "pdflatex"
+  "main.out" 1795255576.25944 451 04a581ddd8353e1749de55b31b25af2b "pdflatex"
+  "main.run.xml" 1795255576.26225 2405 de3db31c99e1efe0ad005c1e726eac9d "pdflatex"
   "main.tex" 1791819907.36081 1784 f6dbd4e21866ea03e426ef3254b5db7a ""
-  "main.toc" 1791820079.73459 381 6c4b8059b31e63a591e8d6fc2f3263ce "pdflatex"
+  "main.toc" 1795255576.26257 381 6c4b8059b31e63a591e8d6fc2f3263ce "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"

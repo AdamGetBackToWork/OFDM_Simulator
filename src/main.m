@@ -19,7 +19,7 @@ addpath("utils/");
 % =========================================================================
 
 % Load the payload - ADAM
-% [payload, config] = get_payload_tx(config);
+[payload, config] = get_payload_tx(config);
 
 % Divide the bitstream into groups of bits for QAM modulation - KAMIL
 % payload = split_payload(payload, config);
