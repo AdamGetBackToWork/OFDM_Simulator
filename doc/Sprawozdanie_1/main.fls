@@ -252,25 +252,11 @@ OUTPUT main.toc
 INPUT ./contents/sections.tex
 INPUT ./contents/sections.tex
 INPUT contents/sections.tex
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT ./imgs/image.png
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plr7.tfm
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plmi10.tfm
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plmi7.tfm
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plsy10.tfm
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plsy7.tfm
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/pl/plti10.tfm
 INPUT main.aux
 INPUT ./main.out
 INPUT ./main.out
 INPUT main.run.xml
 OUTPUT main.run.xml
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/enc/dvips/pl/plit.enc
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/enc/dvips/pl/plrm.enc
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plbx10.pfb
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plbx10.pfb
@@ -286,5 +272,3 @@ INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr17.pfb
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr9.pfb
 INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plr9.pfb
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plti10.pfb
-INPUT /Users/adam/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/pl/plti10.pfb

@@ -1,46 +1,70 @@
+
 % contents/sections.tex
 
-\section{Introduction}
-This is the introduction.
+\section{Podział odpowiedzialności w zespole}
+% Skład zespołu oraz przypisanie odpowiedzialności za implementację
+% poszczególnych bloków systemu.
 
-test test test
+\section{Opis przesyłanej treści}
+% Rodzaj przesyłanych danych.
+% Ograniczenia dotyczące przesyłanej treści.
+% Sposób konwersji danych do postaci strumienia bitów.
+% Sposób odtworzenia oryginalnej treści po stronie odbiornika.
 
-\section{Theory}
-Some theory content here.
+\section{Parametry systemu OFDM}
 
-\FloatBarrier
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=11cm]{imgs/image.png}
-    \caption{Example figure}
-    \label{fig:example}
-\end{figure}
-\FloatBarrier
+\subsection{Parametry podstawowe}
+% Okres elementarny.
+% Współczynnik nadpróbkowania w nadajniku i odbiorniku.
+% Rozmiar transformaty FFT/IFFT.
 
-\section{Results}
-Your results go here.
+\subsection{Parametry symbolu OFDM}
+% Czas trwania użytecznej części symbolu OFDM.
+% Czas trwania odstępu ochronnego (CP).
+% Całkowity czas trwania symbolu OFDM.
+% Odstęp pomiędzy podnośnymi.
 
-\section{Conclusion}
-Summary and conclusions.
+\subsection{Podnośne i szerokość pasma}
+% Liczba i rozmieszczenie podnośnych zerowych.
+% Liczba aktywnych podnośnych.
+% Efektywna szerokość pasma przesyłanego sygnału.
 
-\begin{table}[H]
-\centering
-\caption{Table Title Here}
-\label{tab:your-label}
-\begin{tabular}{p{4cm} c}
-    \toprule[1pt]
-    \textbf{Frequency Band [GHz]} & \textbf{Purpose} \\ \midrule
-    \textcolor{blue}{XX.XX -- XX.XX} & \textcolor{blue}{Description of purpose} \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    XX.XX -- XX.XX                 & Description of purpose \\
-    \bottomrule[1pt]
-\end{tabular}
-\end{table}
+\subsection{Modulacja i rozmieszczenie pilotów}
+% Rodzaj modulacji podnośnych przenoszących dane.
+% Rodzaj modulacji pilotów.
+% Rozkład pilotów w czasie i częstotliwości.
+% Wstępny schemat SISO lub docelowy schemat MIMO.
+
+\section{Schemat blokowy nadajnika OFDM}
+
+\subsection{Schemat blokowy}
+% Schemat graficzny nadajnika OFDM w wersji SISO.
+
+\subsection{Opis bloków nadajnika}
+% Konwersja danych wejściowych na strumień bitów.
+% Scrambler.
+% Mapowanie bitów na symbole modulacji.
+% Mapowanie symboli na podnośne.
+% Wstawianie pilotów i podnośnych zerowych.
+% Transformacja IFFT.
+% Dodanie przedrostka cyklicznego (CP).
+% Nadpróbkowanie sygnału.
+% Sygnał wyjściowy nadajnika.
+
+\section{Implementacja nadajnika OFDM w środowisku MATLAB}
+
+\subsection{Struktura programu}
+% Opis organizacji kodu i podziału na funkcje.
+
+\subsection{Opis zaimplementowanych funkcji}
+% Nazwa każdej funkcji, dane wejściowe i wyjściowe
+% oraz krótki opis jej działania.
+
+\subsection{Ograniczenia implementacyjne}
+% Opis wykorzystanych funkcji MATLAB i zgodności
+% implementacji z wymaganiami projektu.
 
 
-Here is a citation test \cite{latex2020}.
+\section{Załączniki}
+% Kod źródłowy nadajnika OFDM w wersji SISO.
+% Ewentualne dodatkowe wykresy i zestawienia.

@@ -1,5 +1,15 @@
-\contentsline {section}{\numberline {1\relax .\enspace }Introduction}{3}{section.1}%
-\contentsline {section}{\numberline {2\relax .\enspace }Theory}{3}{section.2}%
-\contentsline {section}{\numberline {3\relax .\enspace }Results}{3}{section.3}%
-\contentsline {section}{\numberline {4\relax .\enspace }Conclusion}{3}{section.4}%
-\contentsline {section}{Bibliografia}{3}{section*.2}%
+\contentsline {section}{\numberline {1\relax .\enspace }Podzia^^c5^^82 odpowiedzialno^^c5^^9bci w zespole}{3}{section.1}%
+\contentsline {section}{\numberline {2\relax .\enspace }Opis przesy^^c5^^82anej tre^^c5^^9bci}{3}{section.2}%
+\contentsline {section}{\numberline {3\relax .\enspace }Parametry systemu OFDM}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1\relax .\enspace }Parametry podstawowe}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2\relax .\enspace }Parametry symbolu OFDM}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3\relax .\enspace }Podno^^c5^^9bne i szeroko^^c5^^9b^^c4^^87 pasma}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4\relax .\enspace }Modulacja i rozmieszczenie pilot^^c3^^b3w}{3}{subsection.3.4}%
+\contentsline {section}{\numberline {4\relax .\enspace }Schemat blokowy nadajnika OFDM}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1\relax .\enspace }Schemat blokowy}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2\relax .\enspace }Opis blok^^c3^^b3w nadajnika}{3}{subsection.4.2}%
+\contentsline {section}{\numberline {5\relax .\enspace }Implementacja nadajnika OFDM w ^^c5^^9brodowisku MATLAB}{3}{section.5}%
+\contentsline {subsection}{\numberline {5.1\relax .\enspace }Struktura programu}{3}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2\relax .\enspace }Opis zaimplementowanych funkcji}{3}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3\relax .\enspace }Ograniczenia implementacyjne}{3}{subsection.5.3}%
+\contentsline {section}{\numberline {6\relax .\enspace }Za^^c5^^82^^c4^^85czniki}{3}{section.6}%
