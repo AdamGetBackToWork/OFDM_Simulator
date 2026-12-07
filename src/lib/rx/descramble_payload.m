@@ -28,23 +28,23 @@ function [bits, new_state] = descramble_payload(config, scrambled_bits)
     % Validate input bits
     if ~isvector(scrambled_bits) || isempty(scrambled_bits) || ...
             any(scrambled_bits ~= 0 & scrambled_bits ~= 1)
-        error("    (f) descramble_payload: input must be a nonempty binary vector");
+        error("        (f) descramble_payload: input must be a nonempty binary vector");
     end
 
     % Validate LFSR state
     if ~isfield(config, 'rx_scrambler_state')
-        error("    (f) descramble_payload: missing rx_scrambler_state");
+        error("        (f) descramble_payload: missing rx_scrambler_state");
     end
 
     state = config.rx_scrambler_state;
 
     if ~isvector(state) || length(state) ~= 7 || ...
             any(state ~= 0 & state ~= 1)
-        error("    (f) descramble_payload: state must contain 7 binary values");
+        error("        (f) descramble_payload: state must contain 7 binary values");
     end
 
     if all(state == 0)
-        error("    (f) descramble_payload: state cannot be all zeros");
+        error("        (f) descramble_payload: state cannot be all zeros");
     end
 
     % Preserve input dimensions
@@ -74,7 +74,7 @@ function [bits, new_state] = descramble_payload(config, scrambled_bits)
     % Return updated state
     new_state = state;
 
-    fprintf("    (f) descramble_payload: processed %d bits\n", ...
+    fprintf("        (f) descramble_payload: processed %d bits\n", ...
         length(scrambled_bits));
 
     fprintf("    (f) descramble_payload: finished successfully\n");

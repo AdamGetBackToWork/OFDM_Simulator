@@ -24,7 +24,7 @@
 
 function symbols_gi = add_guard_interval(config, symbols_t)
 
-    fprintf("    (f) add_guard_interval: started\n");
+    fprintf("(f) add_guard_interval: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -60,6 +60,6 @@ function symbols_gi = add_guard_interval(config, symbols_t)
     end
 
     fprintf("    (f) add_guard_interval: output size %d x %d\n", size(symbols_gi, 1), n_sym);
-    fprintf("    (f) add_guard_interval: finished successfully\n");
+    fprintf("(f) add_guard_interval: finished successfully\n");
 
 end

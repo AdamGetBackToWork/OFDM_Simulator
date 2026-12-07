@@ -28,7 +28,7 @@
 
 function grid = map_resource_grid(config, data_symbols, pilots)
 
-    fprintf("    (f) map_resource_grid: started\n");
+    fprintf("(f) map_resource_grid: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 3
@@ -83,6 +83,6 @@ function grid = map_resource_grid(config, data_symbols, pilots)
     end
 
     fprintf("    (f) map_resource_grid: grid size %d x %d\n", size(grid, 1), size(grid, 2));
-    fprintf("    (f) map_resource_grid: finished successfully\n");
+    fprintf("(f) map_resource_grid: finished successfully\n");
 
 end

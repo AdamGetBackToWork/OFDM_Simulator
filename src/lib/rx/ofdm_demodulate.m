@@ -26,7 +26,7 @@
 
 function spectrum_os_rx = ofdm_demodulate(config, symbols_t_rx)
 
-fprintf("    (f) ofdm_demodulate: started\n");
+fprintf("(f) ofdm_demodulate: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 2
@@ -54,6 +54,6 @@ if ~isequal(size(spectrum_os_rx), [config.ifft_size, n_sym])
     error("    (f) ofdm_demodulate: unexpected output size");
 end
 
-fprintf("    (f) ofdm_demodulate: finished successfully\n");
+fprintf("(f) ofdm_demodulate: finished successfully\n");
 
 end

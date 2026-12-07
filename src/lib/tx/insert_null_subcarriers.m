@@ -22,7 +22,7 @@
 
 function spectrum = insert_null_subcarriers(config, grid)
 
-    fprintf("    (f) insert_null_subcarriers: started\n");
+    fprintf("(f) insert_null_subcarriers: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -61,6 +61,6 @@ function spectrum = insert_null_subcarriers(config, grid)
     end
 
     fprintf("    (f) insert_null_subcarriers: output size %d x %d\n", size(spectrum, 1), n_sym);
-    fprintf("    (f) insert_null_subcarriers: finished successfully\n");
+    fprintf("(f) insert_null_subcarriers: finished successfully\n");
 
 end

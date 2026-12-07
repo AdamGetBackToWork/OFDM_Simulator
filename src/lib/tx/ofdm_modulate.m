@@ -26,7 +26,7 @@
 
 function symbols_t = ofdm_modulate(config, spectrum_os)
 
-    fprintf("    (f) ofdm_modulate: started\n");
+    fprintf("(f) ofdm_modulate: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -56,6 +56,6 @@ function symbols_t = ofdm_modulate(config, spectrum_os)
 
     fprintf("    (f) ofdm_modulate: mean sample power = %.3e\n", ...
         sum(abs(symbols_t(:)).^2) / numel(symbols_t));
-    fprintf("    (f) ofdm_modulate: finished successfully\n");
+    fprintf("(f) ofdm_modulate: finished successfully\n");
 
 end

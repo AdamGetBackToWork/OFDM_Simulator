@@ -28,19 +28,19 @@ function [prbs, new_state] = generate_prbs(state, n)
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
-        error("    (f) generate_prbs: expected 2 inputs (state, n)");
+        error("        (f) generate_prbs: expected 2 inputs (state, n)");
     end
 
     if ~isvector(state) || length(state) ~= 7 || any(state ~= 0 & state ~= 1)
-        error("    (f) generate_prbs: state must contain 7 binary values");
+        error("        (f) generate_prbs: state must contain 7 binary values");
     end
 
     if all(state == 0)
-        error("    (f) generate_prbs: state cannot be all zeros");
+        error("        (f) generate_prbs: state cannot be all zeros");
     end
 
     if ~isscalar(n) || n < 1 || n ~= round(n)
-        error("    (f) generate_prbs: n must be a positive integer");
+        error("        (f) generate_prbs: n must be a positive integer");
     end
 
     state = state(:).';                       % force row vector
@@ -55,7 +55,7 @@ function [prbs, new_state] = generate_prbs(state, n)
 
     new_state = state;
 
-    fprintf("    (f) generate_prbs: generated %d bits\n", n);
+    fprintf("        (f) generate_prbs: generated %d bits\n", n);
     fprintf("    (f) generate_prbs: finished successfully\n");
 
 end

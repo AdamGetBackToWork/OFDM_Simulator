@@ -26,7 +26,7 @@
 
 function data_symbols_rx = equalize_symbols(config, grid_rx, h_est)
 
-fprintf("    (f) equalize_symbols: started\n");
+fprintf("(f) equalize_symbols: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 3
@@ -72,6 +72,6 @@ end
 
 fprintf("    (f) equalize_symbols: %d symbols, mean power %.4f\n", ...
     length(data_symbols_rx), sum(abs(data_symbols_rx).^2) / length(data_symbols_rx));
-fprintf("    (f) equalize_symbols: finished successfully\n");
+fprintf("(f) equalize_symbols: finished successfully\n");
 
 end

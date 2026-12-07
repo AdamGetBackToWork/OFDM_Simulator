@@ -27,7 +27,7 @@
 
 function pilots = generate_pilots(config)
 
-    fprintf("    (f) generate_pilots: started\n");
+    fprintf("(f) generate_pilots: started\n");
 
     % ---- Input validation ------------------------------------------------
     required = ["pilots_per_symbol", "pilot_boost", "pilot_prbs_state"];
@@ -56,6 +56,6 @@ function pilots = generate_pilots(config)
     end
 
     fprintf("    (f) generate_pilots: %d pilots, amplitude %.4f\n", n, config.pilot_boost);
-    fprintf("    (f) generate_pilots: finished successfully\n");
+    fprintf("(f) generate_pilots: finished successfully\n");
 
 end

@@ -31,7 +31,7 @@
 
 function h_est = interpolate_channel(config, h_pilots)
 
-    fprintf("    (f) interpolate_channel: started\n");
+    fprintf("(f) interpolate_channel: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -109,6 +109,6 @@ function h_est = interpolate_channel(config, h_pilots)
     end
 
     fprintf("    (f) interpolate_channel: output size %d x %d\n", n_used, n_sym);
-    fprintf("    (f) interpolate_channel: finished successfully\n");
+    fprintf("(f) interpolate_channel: finished successfully\n");
 
 end

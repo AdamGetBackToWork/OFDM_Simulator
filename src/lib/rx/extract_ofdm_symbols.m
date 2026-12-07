@@ -1,8 +1,8 @@
 % =========================================================================
 % Function name: extract_ofdm_symbols
-% Author: Piotr
+% Author: Piotr, Adam
 % Creation date: 2026-11-17
-% Last modified: 2026-11-17
+% Last modified: 2026-12-07
 %
 % Description:
 % Cuts the data OFDM symbols (each with its guard interval) out of the
@@ -18,7 +18,7 @@
 %   config      - configuration structure, uses:
 %                 gi_samples, ifft_size, ofdm_symbol_samples,
 %                 preamble_repetitions, timing_path_threshold,
-%                 timing_backoff, n_ofdm_symbols (optional - see Notes)
+%                 timing_backoff
 %   signal      - received signal, complex column vector (after
 %                 compensate_frequency_offset)
 %   frame_start - scalar, sample index from detect_frame_start (a point
@@ -39,13 +39,13 @@
 %   The first path is the earliest lag with |corr| >= timing_path_threshold
 %   * max |corr| (lags ordered from -ifft_size/2 to ifft_size/2-1).
 %   A first path weaker than this threshold is treated as missing.
-%   n_ofdm_symbols is the frame length known to the RX (fixed frame);
-%   if it is missing, all whole symbols that fit in the signal are taken.
+%   The number of OFDM symbols is determined automatically from the
+%   number of complete symbols remaining in the received signal.
 % =========================================================================
 
 function symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, preamble)
 
-    fprintf("    (f) extract_ofdm_symbols: started\n");
+    fprintf("(f) extract_ofdm_symbols: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 4
@@ -119,10 +119,14 @@ function symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, pream
     % Start of the first block A of the preamble (1st path)
     block_a_start = frame_start + first_lag;
 
+    % Exact channel delay from strongest path peak (lags(j_peak))
+    strongest_a_start = frame_start + lags(j_peak);
+    measured_delay_samples = strongest_a_start - (1 + gi);
+
     fprintf("    (f) extract_ofdm_symbols: frame_start %d, first path lag %+d -> block A at %d\n", ...
         frame_start, first_lag, block_a_start);
-    fprintf("    (f) extract_ofdm_symbols: strongest path |h| = %.4f at lag %+d\n", ...
-        peak, lags(j_peak));
+    fprintf("    (f) extract_ofdm_symbols: strongest path |h| = %.4f at lag %+d -> delay = %d samples (%.3f us)\n", ...
+        peak, lags(j_peak), measured_delay_samples, measured_delay_samples * config.sample_period * 1e6);
 
     % Useful part of data symbol 1: after all blocks A and its own GI,
     % moved back by the backoff margin
@@ -134,21 +138,8 @@ function symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, pream
     end
 
     % ---- Number of OFDM symbols ------------------------------------------
-    n_fit = floor((n_samples - block_start + 1) / S);
-    if isfield(config, 'n_ofdm_symbols')
-        n_sym = config.n_ofdm_symbols;
-        if ~isscalar(n_sym) || n_sym < 1 || n_sym ~= round(n_sym)
-            error("    (f) extract_ofdm_symbols: n_ofdm_symbols must be a positive integer");
-        end
-        if n_sym > n_fit
-            error("    (f) extract_ofdm_symbols: signal too short - %d symbol(s) expected, %d fit", ...
-                n_sym, n_fit);
-        end
-    else
-        n_sym = n_fit;
-        fprintf("    (f) extract_ofdm_symbols: n_ofdm_symbols not set, taking %d whole symbol(s)\n", n_sym);
-    end
-
+    n_sym = floor((n_samples - block_start + 1) / S);
+    
     if n_sym < 1
         error("    (f) extract_ofdm_symbols: no whole OFDM symbol in the signal");
     end
@@ -167,6 +158,6 @@ function symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, pream
     end
 
     fprintf("    (f) extract_ofdm_symbols: output size %d x %d\n", S, n_sym);
-    fprintf("    (f) extract_ofdm_symbols: finished successfully\n");
+    fprintf("(f) extract_ofdm_symbols: finished successfully\n");
 
 end

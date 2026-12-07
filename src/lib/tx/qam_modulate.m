@@ -27,7 +27,7 @@
 
 function symbols = qam_modulate(config, bit_groups)
 
-    fprintf("    (f) qam_modulate: started\n");
+    fprintf("(f) qam_modulate: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -74,6 +74,6 @@ function symbols = qam_modulate(config, bit_groups)
 
     fprintf("    (f) qam_modulate: mean symbol power = %.4f\n", ...
         sum(abs(symbols).^2) / n_symbols);
-    fprintf("    (f) qam_modulate: finished successfully\n");
+    fprintf("(f) qam_modulate: finished successfully\n");
 
 end

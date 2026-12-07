@@ -29,7 +29,7 @@
 
 function bits = qam_demodulate(config, symbols)
 
-fprintf("    (f) qam_demodulate: started\n");
+fprintf("(f) qam_demodulate: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 2
@@ -87,6 +87,6 @@ end
 fprintf("    (f) qam_demodulate: mean squared decision distance %.4f\n", ...
     sum(min_dist) / n_symbols);
 fprintf("    (f) qam_demodulate: produced %d bits\n", length(bits));
-fprintf("    (f) qam_demodulate: finished successfully\n");
+fprintf("(f) qam_demodulate: finished successfully\n");
 
 end

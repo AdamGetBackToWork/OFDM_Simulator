@@ -25,7 +25,7 @@
 
 function bit_groups = split_payload(config, bits)
 
-    fprintf("    (f) split_payload: started\n");
+    fprintf("(f) split_payload: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -66,6 +66,6 @@ function bit_groups = split_payload(config, bits)
         error("    (f) split_payload: unexpected output size");
     end
 
-    fprintf("    (f) split_payload: finished successfully\n");
+    fprintf("(f) split_payload: finished successfully\n");
 
 end

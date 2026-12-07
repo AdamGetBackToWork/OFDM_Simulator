@@ -26,7 +26,7 @@
 
 function signal = build_frame(config, preamble, symbols_gi)
 
-    fprintf("    (f) build_frame: started\n");
+    fprintf("(f) build_frame: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 3
@@ -64,6 +64,6 @@ function signal = build_frame(config, preamble, symbols_gi)
     end
 
     fprintf("    (f) build_frame: frame length %d samples\n", length(signal));
-    fprintf("    (f) build_frame: finished successfully\n");
+    fprintf("(f) build_frame: finished successfully\n");
 
 end

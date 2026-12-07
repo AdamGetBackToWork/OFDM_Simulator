@@ -26,7 +26,7 @@
 
 function symbols_t_rx = remove_guard_interval(config, symbols_gi_rx)
 
-fprintf("    (f) remove_guard_interval: started\n");
+fprintf("(f) remove_guard_interval: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 2
@@ -62,6 +62,6 @@ if ~isequal(size(symbols_t_rx), [config.ifft_size, n_sym])
 end
 
 fprintf("    (f) remove_guard_interval: output size %d x %d\n", size(symbols_t_rx, 1), n_sym);
-fprintf("    (f) remove_guard_interval: finished successfully\n");
+fprintf("(f) remove_guard_interval: finished successfully\n");
 
 end

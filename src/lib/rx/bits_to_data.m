@@ -21,7 +21,7 @@ function data = bits_to_data(data)
 
     % Validate image bit count
     if mod(length(data.image_bits), 8) ~= 0
-        error("    (f) bits_to_data: image bit count must be divisible by 8");
+        error("        (f) bits_to_data: image bit count must be divisible by 8");
     end
 
     % Calculate number of characters
@@ -41,7 +41,7 @@ function data = bits_to_data(data)
     % Convert uint8 values into ASCII characters
     data.image = char(image_chars);
 
-    fprintf("    (f) bits_to_data: reconstructed %d characters\n", num_chars);
+    fprintf("        (f) bits_to_data: reconstructed %d characters\n", num_chars);
     fprintf("    (f) bits_to_data: finished successfully\n");
 
 end

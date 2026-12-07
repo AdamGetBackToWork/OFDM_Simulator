@@ -27,7 +27,7 @@
 
 function h_pilots = estimate_channel(config, grid_rx, pilots)
 
-fprintf("    (f) estimate_channel: started\n");
+fprintf("(f) estimate_channel: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 3
@@ -76,6 +76,6 @@ end
 
 fprintf("    (f) estimate_channel: mean |H| on pilots = %.4f\n", ...
     sum(abs(h_pilots(:))) / numel(h_pilots));
-fprintf("    (f) estimate_channel: finished successfully\n");
+fprintf("(f) estimate_channel: finished successfully\n");
 
 end

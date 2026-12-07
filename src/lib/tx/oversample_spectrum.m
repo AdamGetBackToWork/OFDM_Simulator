@@ -21,7 +21,7 @@
 
 function spectrum_os = oversample_spectrum(config, spectrum)
 
-    fprintf("    (f) oversample_spectrum: started\n");
+    fprintf("(f) oversample_spectrum: started\n");
 
     % ---- Input validation ------------------------------------------------
     if nargin < 2
@@ -54,6 +54,6 @@ function spectrum_os = oversample_spectrum(config, spectrum)
         error("    (f) oversample_spectrum: unexpected output size");
     end
 
-    fprintf("    (f) oversample_spectrum: finished successfully\n");
+    fprintf("(f) oversample_spectrum: finished successfully\n");
 
 end

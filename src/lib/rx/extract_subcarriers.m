@@ -28,7 +28,7 @@
 
 function grid_rx = extract_subcarriers(config, spectrum_os_rx)
 
-fprintf("    (f) extract_subcarriers: started\n");
+fprintf("(f) extract_subcarriers: started\n");
 
 % ---- Input validation ------------------------------------------------
 if nargin < 2
@@ -81,6 +81,6 @@ if ~isequal(size(grid_rx), [config.used_subcarriers, n_sym])
 end
 
 fprintf("    (f) extract_subcarriers: grid size %d x %d\n", size(grid_rx, 1), n_sym);
-fprintf("    (f) extract_subcarriers: finished successfully\n");
+fprintf("(f) extract_subcarriers: finished successfully\n");
 
 end

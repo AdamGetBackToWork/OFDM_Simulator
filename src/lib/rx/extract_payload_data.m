@@ -25,7 +25,7 @@ function data = extract_payload_data(config, payload)
 
     % Validate payload length
     if length(payload.bits) < metadata_length
-        error("    extract_payload_data: payload too short");
+        error("        (f) extract_payload_data: payload too short");
     end
 
     % Extract dimension bit vectors
@@ -39,7 +39,7 @@ function data = extract_payload_data(config, payload)
     % Extract image bitstream
     data.image_bits = payload.bits(metadata_length+1:end);
 
-    fprintf("    (f) extract_payload_data: dimensions %d x %d\n", ...
+    fprintf("        (f) extract_payload_data: dimensions %d x %d\n", ...
         data.size_m, data.size_n);
 
     fprintf("    (f) extract_payload_data: finished successfully\n");

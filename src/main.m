@@ -18,6 +18,8 @@ addpath("utils/");
 % OFDM Simulation - Transmitter 
 % =========================================================================
 
+fprintf("===== TX Started =====\n");
+
 % Load the payload (incl. zero-byte padding and scrambling) - ADAM / KAMIL
 [payload, config] = get_payload_tx(config);
 
@@ -32,8 +34,6 @@ pilots = generate_pilots(config);
 
 % Time-frequency grid: data + pilots on used subcarriers - KAMIL
 grid = map_resource_grid(config, data_symbols, pilots);
-
-% =======================================
 
 % Insert zero subcarriers (frequency guard bands) - KAMIL
 spectrum = insert_null_subcarriers(config, grid);
@@ -55,34 +55,40 @@ preamble = generate_preamble(config);
 % Build OFDM frame - preamble + data symbols, column vector - KAMIL
 signal = build_frame(config, preamble, symbols_gi);
 
+fprintf("===== TX Finished Successfully =====\n\n\n");
+
 %% ========================================================================
 % OFDM Simulation - Channel 
 % =========================================================================
 
+fprintf("===== CHANNEL Started =====\n");
+
 % Apply Channel - from tssr_lib
-% signal = ofdm_wbchannel();
+signal = ofdm_wbchannel(signal, config.delays, config.amplitudes, config.sample_period);
 
 % Apply Noise - from tssr_lib
-% signal = ofdm_addnoise();
+signal = ofdm_addnoise(signal, config.SNR);
 
 % Apply Frequency Shift - from tssr_lib
-% signal = ofdm_addfreqshift();
+signal = ofdm_addfreqshift(signal, config.frequency_shift, config.sample_period);
+
+fprintf("===== CHANNEL Finished Successfully =====\n\n\n");
 
 %% ========================================================================
 % OFDM Simulation - Receiver 
 % =========================================================================
 
+fprintf("===== RX Started =====\n");
+
 % Detect frame start - ADAM
-[frame_start, corr_vals] = detect_frame_start(config, signal);
+% [frame_start, corr_vals] = detect_frame_start(config, signal);
+[frame_start, corr_vals] = detect_frame_start(config, signal, preamble);
 
 % Estimate frequency offset - ADAM
 ferror = estimate_frequency_offset(config, corr_vals, frame_start);
 
 % Compensate frequency offset - ADAM
 signal = compensate_frequency_offset(config, signal, ferror);
-
-% Frame length (number of data OFDM symbols) known to the RX - PIOTR
-config.n_ofdm_symbols = payload.n_ofdm_symbols;
 
 % extract OFDM symbols - PIOTR
 symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, preamble);
@@ -110,3 +116,13 @@ payload_rx.bits = qam_demodulate(config, data_symbols_rx);
 
 % get payload back - ADAM
 [data_rx, config] = get_payload_rx(config, payload_rx);
+
+fprintf("===== RX Finished Successfully =====\n\n\n");
+
+%% ========================================================================
+% OFDM Simulation - Validation
+% =========================================================================
+
+fprintf("===== Validation Results =====\n");
+
+validate_payload(payload.bits, payload_rx.bits);

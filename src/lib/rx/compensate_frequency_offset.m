@@ -27,7 +27,7 @@ function signal_corrected = compensate_frequency_offset(config, signal, ferror)
     % Compensate frequency offset
     signal_corrected = signal .* fvec;
 
-    fprintf("(f) compensate_frequency_offset: compensated %.6f Hz\n", ferror);
+    fprintf("    (f) compensate_frequency_offset: compensated %.2f Hz\n", ferror);
 
     fprintf("(f) compensate_frequency_offset: finished successfully\n");
 

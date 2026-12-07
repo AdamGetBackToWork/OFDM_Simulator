@@ -31,7 +31,7 @@
 
 function preamble = generate_preamble(config)
 
-    fprintf("    (f) generate_preamble: started\n");
+    fprintf("(f) generate_preamble: started\n");
 
     % ---- Input validation ------------------------------------------------
     required = ["used_subcarriers", "preamble_prbs_state", ...
@@ -72,6 +72,6 @@ function preamble = generate_preamble(config)
     end
 
     fprintf("    (f) generate_preamble: preamble length %d samples\n", length(preamble));
-    fprintf("    (f) generate_preamble: finished successfully\n");
+    fprintf("(f) generate_preamble: finished successfully\n");
 
 end
