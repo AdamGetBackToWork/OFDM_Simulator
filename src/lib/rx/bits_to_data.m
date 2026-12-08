@@ -37,6 +37,12 @@ function data = bits_to_data(data)
         image_chars(i) = bits_to_uint(data.image_bits(bit_start:bit_end));
 
     end
+    n_valid = num_chars;
+    while n_valid > 0 && image_chars(n_valid) == 0
+        n_valid = n_valid - 1;
+    end
+    image_chars = image_chars(1:n_valid);
+        fprintf("        (f) bits_to_data: reconstructed %d characters\n", n_valid);
 
     % Convert uint8 values into ASCII characters
     data.image = char(image_chars);
