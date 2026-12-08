@@ -25,19 +25,19 @@ function data = data_to_bits(data)
 
     % Validate input
     if ~isfield(data, 'image')
-        error("    (f) data_to_bits: missing field 'image'");
+        error("        (f) data_to_bits: missing field 'image'");
     end
 
-    fprintf("    (f) data_to_bits: converting image to uint8\n");
+    fprintf("        (f) data_to_bits: converting image to uint8\n");
 
     % Convert image data to uint8
     image_uint8 = uint8(data.image);
 
-    fprintf("    (f) data_to_bits: image size: %d x %d\n", ...
+    fprintf("        (f) data_to_bits: image size: %d x %d\n", ...
         size(image_uint8, 1), size(image_uint8, 2));
 
     % Convert each byte into 8 individual bits
-    fprintf("    (f) data_to_bits: converting pixels into binary representation\n");
+    fprintf("        (f) data_to_bits: converting pixels into binary representation\n");
 
     % Store binary representation
     data.image_bits = uint_to_bits(image_uint8);
@@ -47,10 +47,10 @@ function data = data_to_bits(data)
     % Verify length of bits
     expectedBitCount = numel(image_uint8) * 8;
     if numel(data.image_bits) ~= expectedBitCount
-        error("    (f) data_to_bits: generated bit count does not match image size");
+        error("        (f) data_to_bits: generated bit count does not match image size");
     end
 
-    fprintf("    (f) data_to_bits: generated %d bit n of image\n", length(data.image_bits));
+    fprintf("        (f) data_to_bits: generated %d bit n of image\n", length(data.image_bits));
     fprintf("    (f) data_to_bits: finished successfully\n");
 
 end

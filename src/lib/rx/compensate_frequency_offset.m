@@ -1,18 +1,24 @@
 % =========================================================================
-% Function: compensate_frequency_offset
-% Responsible person: ADAM
+% Function name: compensate_frequency_offset
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
+%
+% Description:
+% Compensates the carrier frequency offset by applying an opposite
+% complex phase rotation to the received signal.
 %
 % Inputs:
 %   config  - Configuration structure containing the sampling period
 %   signal  - Received signal with frequency offset
-%   ferror  - Estimated frequency offset in Hz
+%   ferror  - Estimated carrier frequency offset [Hz]
 %
 % Outputs:
-%   signal_corrected - Signal after frequency offset compensation
+%   signal_corrected - Frequency-corrected received signal
 %
-% Description:
-%   Compensates the estimated frequency offset by multiplying the received
-%   signal by a complex exponential with the opposite phase rotation.
+% Notes:
+%   Compensation is performed by multiplying the received signal by
+%   a complex exponential with the opposite frequency offset.
 % =========================================================================
 
 function signal_corrected = compensate_frequency_offset(config, signal, ferror)

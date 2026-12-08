@@ -25,7 +25,7 @@ function data = get_data(config)
 
     % Validate input
     if ~isfield(config, 'payload_img')
-        error("    (f) get_data: missing field 'payload_img'");
+        error("        (f) get_data: missing field 'payload_img'");
     end
     
     % New_line varoable to contain within image
@@ -86,7 +86,9 @@ function data = get_data(config)
     '                  |_____|     |___|                 ', new_line ...
     ];
     
-    % choose the available image based on confiuration variable
+    % Convert the selector to lowercase for convenience, allowing
+    % case-insensitive image selection in the simulator (justification for 
+    % "lower" usage).
     switch lower(config.payload_img)
         case "rabbit"
             data.image = rabbit;
@@ -101,23 +103,46 @@ function data = get_data(config)
         case "castle"
             data.image = castle;
         case "random"
+            % here we use randi as an optionality to the architectural part
+            % of the simulator, therefore we dont consider it  a forbidden 
+            % function
             payloads = {rabbit, owl, cat, dog, fish};
             data.image = payloads{randi(numel(payloads))};
         otherwise
-            error('    Unknown payload: %s', config.payload_img);
+            error('        Unknown payload: %s', config.payload_img);
     end
     
-    fprintf("    (f) get_data: selected image: %s\n", config.payload_img);
+    fprintf("        (f) get_data: selected image: %s\n", config.payload_img);
     
     % split lines and remove the last line
-    lines = splitlines(string(data.image));
-    lines(lines == "") = [];
+    lines = splitlines_helper(data.image);
     
     % calculate the size MxN
     data.size_m = numel(lines);
     data.size_n = max(strlength(lines));
     
-    fprintf("    (f) get_data: image size: M=%d, N=%d\n", data.size_m, data.size_n);
+    fprintf("        (f) get_data: image size: M=%d, N=%d\n", data.size_m, data.size_n);
     fprintf("    (f) get_data: finished successfully\n");
+
+end
+
+% helper - used one time
+function lines = splitlines_helper(text)
+
+    text = char(text);
+    lines = {};
+    line_start = 1;
+
+    for i = 1:length(text)
+        if text(i) == char(10)
+            lines{end+1} = text(line_start:i-1);
+            line_start = i + 1;
+        end
+    end
+
+    % Add the final line if it is not empty
+    if line_start <= length(text)
+        lines{end+1} = text(line_start:end);
+    end
 
 end

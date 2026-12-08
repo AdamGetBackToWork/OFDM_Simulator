@@ -2,7 +2,7 @@
 % Function name: get_payload_tx
 % Author: Adam
 % Creation date: 2026-11-10
-% Last modified: 2026-11-15 (Kamil: pad_payload before scrambling)
+% Last modified: 2026-11-15
 %
 % Description:
 % Creates the complete TX payload. Selects ASCII art, converts it into

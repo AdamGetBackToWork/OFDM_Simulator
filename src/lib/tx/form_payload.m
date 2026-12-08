@@ -1,5 +1,5 @@
 % =========================================================================
-% Function name: get_payload_tx
+% Function name: form_payload
 % Author: Adam
 % Creation date: 2026-11-10
 % Last modified: 2026-11-11
@@ -12,9 +12,8 @@
 %   data - data structure, with the image and sizes in bits
 %
 % Outputs:
-%   payload - XXX
-%
-% Notes:
+%   payload - Structure containing the complete payload bitstream and
+%             its length
 %   
 % =========================================================================
 
@@ -29,7 +28,7 @@ function payload = form_payload(data)
 
     payload.payload_length = length(payload.bits);
 
-    fprintf("    (f) form_payload: generated %d bits\n", ...
+    fprintf("        (f) form_payload: generated %d bits\n", ...
         payload.payload_length);
 
     fprintf("    (f) form_payload: finished successfully\n");

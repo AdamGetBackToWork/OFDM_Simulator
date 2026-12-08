@@ -1,18 +1,18 @@
 % =========================================================================
-% Function: bits_to_data
-% Responsible person: ADAM
-%
-% Inputs:
-%   data - Structure containing the reconstructed image bitstream
-%          in data.image_bits
-%
-% Outputs:
-%   data - Updated structure containing the reconstructed ASCII image
-%          in data.image
+% Function name: bits_to_data
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
 %
 % Description:
-%   Converts the image bitstream into 8-bit character values and then
-%   reconstructs the ASCII image as a character array.
+% Converts the image bitstream into 8-bit characters and reconstructs
+% the ASCII image.
+%
+% Inputs:
+%   data - Structure containing the image bitstream (data.image_bits)
+%
+% Outputs:
+%   data - Updated structure containing the reconstructed image (data.image)
 % =========================================================================
 
 function data = bits_to_data(data)

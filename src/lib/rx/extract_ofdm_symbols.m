@@ -1,46 +1,27 @@
 % =========================================================================
 % Function name: extract_ofdm_symbols
-% Author: Piotr, Adam
+% Author: Piotr
 % Creation date: 2026-11-17
 % Last modified: 2026-12-07
 %
 % Description:
-% Cuts the data OFDM symbols (each with its guard interval) out of the
-% received, frequency-corrected signal. Fine timing: one useful block A
-% of the received preamble (taken at frame_start) is circularly
-% cross-correlated with the known block A (via fft / ifft). The result is
-% the channel impulse response; its first significant path marks the
-% exact start of block A, so the FFT window of every data symbol can be
-% placed timing_backoff samples before the ideal position (inside the
-% GI - no ISI, small effective channel delay).
+% Extracts OFDM symbols, including their guard intervals, from the
+% received signal using fine timing estimation based on the preamble.
 %
 % Inputs:
-%   config      - configuration structure, uses:
-%                 gi_samples, ifft_size, ofdm_symbol_samples,
-%                 preamble_repetitions, timing_path_threshold,
-%                 timing_backoff
-%   signal      - received signal, complex column vector (after
-%                 compensate_frequency_offset)
-%   frame_start - scalar, sample index from detect_frame_start (a point
-%                 of the correlation plateau of the preamble, i.e. within
-%                 about gi_samples of the start of the first block A)
-%   preamble    - known preamble (generate_preamble), column vector
-%                 [GI; A; A], shared by TX and RX like the pilots
+%   config      - Configuration structure containing OFDM and timing parameters
+%   signal      - Received signal after frequency offset compensation
+%   frame_start - Approximate starting index of the preamble
+%   preamble    - Known transmitted preamble [GI; A; A]
 %
 % Outputs:
-%   symbols_gi_rx - ofdm_symbol_samples x n_sym complex matrix,
-%                   column k = [GI; useful part] of OFDM symbol k
-%                   (same layout as add_guard_interval on the TX side)
+%   symbols_gi_rx - Matrix containing the extracted OFDM symbols,
+%                   including their guard intervals
 %
 % Notes:
-%   The block A is periodic in the preamble, so any ifft_size window
-%   inside [GI; A; A] is a cyclic shift of A -> the circular correlation
-%   ifft(fft(r) .* conj(fft(A))) gives the paths at their cyclic delays.
-%   The first path is the earliest lag with |corr| >= timing_path_threshold
-%   * max |corr| (lags ordered from -ifft_size/2 to ifft_size/2-1).
-%   A first path weaker than this threshold is treated as missing.
-%   The number of OFDM symbols is determined automatically from the
-%   number of complete symbols remaining in the received signal.
+%   Fine timing is estimated using circular cross-correlation with the
+%   known preamble block. The timing_backoff parameter shifts the FFT
+%   window into the guard interval.
 % =========================================================================
 
 function symbols_gi_rx = extract_ofdm_symbols(config, signal, frame_start, preamble)

@@ -1,19 +1,25 @@
 % =========================================================================
-% Function: estimate_frequency_offset
-% Responsible person: ADAM
-%
-% Inputs:
-%   config     - Configuration structure containing synchronization
-%                parameters and sampling period
-%   corr_vals  - Moving-segment correlation values
-%   frame_start - Detected starting position of the frame
-%
-% Outputs:
-%   ferror - Estimated frequency offset in Hz
+% Function name: estimate_frequency_offset
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
 %
 % Description:
-%   Estimates the frequency offset from the phase difference between
-%   two repeated signal segments in the synchronization preamble.
+% Estimates the carrier frequency offset using the phase difference
+% between two repeated segments of the synchronization preamble.
+%
+% Inputs:
+%   config      - Configuration structure containing synchronization
+%                 parameters and sampling period
+%   corr_vals   - Moving-segment correlation values
+%   frame_start - Detected starting position of the OFDM frame
+%
+% Outputs:
+%   ferror      - Estimated frequency offset in Hz
+%
+% Notes:
+%   The frequency offset is calculated from the correlation phase
+%   divided by the time separation between the repeated segments.
 % =========================================================================
 
 function ferror = estimate_frequency_offset(config, corr_vals, frame_start)

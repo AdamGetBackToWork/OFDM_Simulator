@@ -1,19 +1,20 @@
 % =========================================================================
-% Function: extract_payload_data
-% Responsible person: ADAM
+% Function name: extract_payload_data
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
+%
+% Description:
+% Extracts image dimensions and image bits from the received payload,
+% converting the dimension fields from binary to integers.
 %
 % Inputs:
-%   config  - Configuration structure containing the metadata bit length
+%   config  - Configuration structure containing the dimension bit length
 %   payload - Structure containing the received payload bitstream
 %
 % Outputs:
-%   data - Structure containing the decoded dimensions and image bitstream:
+%   data - Structure containing decoded dimensions and image bits:
 %          size_m_bits, size_n_bits, size_m, size_n, image_bits
-%
-% Description:
-%   Separates the payload metadata from the image bitstream, converts
-%   the dimension fields from binary to integers, and stores the
-%   extracted information in a data structure.
 % =========================================================================
 
 function data = extract_payload_data(config, payload)

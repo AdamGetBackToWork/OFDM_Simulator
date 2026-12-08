@@ -1,6 +1,12 @@
 % =========================================================================
-% Function: ofdm_moving_segment_correlation
-% Responsible person: ADAM
+% Function name: ofdm_moving_segment_correlation
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
+%
+% Description:
+% Calculates moving-segment autocorrelation between two signal segments
+% separated by a specified number of samples.
 %
 % Inputs:
 %   vec  - Input received signal
@@ -8,16 +14,12 @@
 %   jump - Distance between the starting positions of both segments
 %
 % Outputs:
-%   corr_vals - Complex correlation values calculated for each valid
-%               pair of segments
-%
-% Description:
-%   Calculates moving-segment autocorrelation by multiplying the
-%   conjugate of the first segment with the second segment and summing
-%   the results. The second segment is shifted by the specified jump.
+%   corr_vals - Complex correlation values for all valid segment pairs
 % =========================================================================
 
 function corr_vals = ofdm_moving_segment_correlation(vec, win, jump)
+
+    fprintf("    (f) ofdm_moving_segment_correlation: started\n");
 
     vec = vec(:);
     N = length(vec);
@@ -25,7 +27,7 @@ function corr_vals = ofdm_moving_segment_correlation(vec, win, jump)
     max_shift = N - win - jump + 1;
 
     if max_shift < 1
-        error("No valid segment pairs");
+        error("        (f) ofdm_moving_segment_correlation: no valid pairs");
     end
 
     corr_vals = zeros(max_shift, 1);
@@ -37,5 +39,7 @@ function corr_vals = ofdm_moving_segment_correlation(vec, win, jump)
         corr_vals(i) = sum(conj(A) .* B);
 
     end
+
+    fprintf("    (f) ofdm_moving_segment_correlation: finished successfully\n");
 
 end

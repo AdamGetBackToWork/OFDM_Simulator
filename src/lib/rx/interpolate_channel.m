@@ -5,28 +5,20 @@
 % Last modified: 2026-11-17
 %
 % Description:
-% Interpolates the channel estimate from the pilot subcarriers onto all
-% used subcarriers (linear interpolation in frequency, in every OFDM
-% symbol separately). Before interpolation the mean linear phase
-% (common delay of the channel / FFT window offset) is removed and it is
-% put back afterwards, so only a slowly varying response is interpolated.
+% Interpolates channel estimates from pilot subcarriers to all used
+% subcarriers, compensating for the mean phase slope before interpolation.
 %
 % Inputs:
-%   config   - configuration structure, uses: used_subcarriers, pilot_idx
-%   h_pilots - pilots_per_symbol x n_sym complex matrix (estimate_channel)
+%   config   - Configuration structure containing subcarrier and pilot indices
+%   h_pilots - Channel estimates at pilot subcarriers
 %
 % Outputs:
-%   h_est - used_subcarriers x n_sym complex matrix, channel estimate on
-%           every used subcarrier (pilots keep their LS values)
+%   h_est - Channel estimates for all used subcarriers
 %
 % Notes:
-%   Pilots must be equally spaced and include the first and the last
-%   used subcarrier (see configuration.m), so only interpolation is
-%   needed, never extrapolation.
-%   Delay (phase slope) estimate per symbol:
-%     dphi = angle( sum_j H(j+1) * conj(H(j)) ) / pilot_spacing
-%   unambiguous for delays below ifft_size / (2 * pilot_spacing) samples.
-%   Implemented without interp1 - weights computed directly.
+%   Pilots must be equally spaced and include the first and last used
+%   subcarriers. Linear interpolation is performed separately for each
+%   OFDM symbol.
 % =========================================================================
 
 function h_est = interpolate_channel(config, h_pilots)

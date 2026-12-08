@@ -1,15 +1,17 @@
 % =========================================================================
-% Function: display_payload
-% Responsible person: ADAM
-%
-% Inputs:
-%   data - Structure containing the reconstructed ASCII image
-%
-% Outputs:
-%   None - Displays the reconstructed ASCII art in the MATLAB console
+% Function name: display_payload
+% Author: Adam
+% Creation date: 2026-11-11
+% Last modified: 2026-11-11
 %
 % Description:
-%   Displays the reconstructed ASCII image stored in data.image.
+% Displays the reconstructed ASCII image in the MATLAB console.
+%
+% Inputs:
+%   data - Structure containing the reconstructed image (data.image)
+%
+% Outputs:
+%   None
 % =========================================================================
 
 
