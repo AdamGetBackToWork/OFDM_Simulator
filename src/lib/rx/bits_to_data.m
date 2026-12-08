@@ -38,10 +38,17 @@ function data = bits_to_data(data)
 
     end
 
+    n_valid = num_chars;
+    while n_valid > 0 && image_chars(n_valid) == 0
+        n_valid = n_valid - 1;
+    end
+    image_chars = image_chars(1:n_valid);
+    fprintf("        (f) bits_to_data: removed %d padding bytes\n", num_chars - n_valid);
+
     % Convert uint8 values into ASCII characters
     data.image = char(image_chars);
 
-    fprintf("        (f) bits_to_data: reconstructed %d characters\n", num_chars);
+    fprintf("        (f) bits_to_data: reconstructed %d characters\n", n_valid);
     fprintf("    (f) bits_to_data: finished successfully\n");
 
 end
